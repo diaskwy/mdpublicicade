@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>MD Publicidade | Informações de Falecimento</title>
+  <style>
+    :root {
+      --navy: #101827;
+      --navy2: #1b2940;
+      --gold: #d6b36a;
+      --paper: #f5f6f8;
+      --ink: #182235;
+      --muted: #687386;
+      --line: #dce1e8;
+      --green: #168653;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif; padding: 28px 14px 40px;
+    }
+    .wrap { width: 100%; max-width: 680px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      color: white; padding: 28px 24px 24px; border-radius: 18px 18px 0 0;
+      border-bottom: 4px solid var(--gold); text-align: center;
+    }
+    .brand { font-size: 13px; letter-spacing: 3px; color: var(--gold); font-weight: 700; }
+    h1 { font-size: clamp(22px, 5vw, 29px); margin: 12px 0 7px; }
+    header p { color: #d8deea; margin: 0; font-size: 14px; line-height: 1.5; }
+    main {
+      background: white; padding: 25px 22px 24px; border-radius: 0 0 18px 18px;
+      box-shadow: 0 12px 34px rgba(16,24,39,.08);
+    }
+    .section-title {
+      font-size: 12px; letter-spacing: 1.5px; font-weight: 700; color: #8a6b31;
+      margin: 3px 0 17px; text-transform: uppercase;
+    }
+    .field { margin-bottom: 17px; }
+    label, legend { display: block; font-weight: 700; font-size: 14px; margin-bottom: 7px; }
+    .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    input[type="text"], textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 10px;
+      padding: 13px 12px; font: inherit; font-size: 15px; color: var(--ink);
+      background: #fff; outline: none; transition: border .15s, box-shadow .15s;
+    }
+    input:focus, textarea:focus {
+      border-color: #b18d4b; box-shadow: 0 0 0 3px rgba(214,179,106,.18);
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+    .choices { display: grid; gap: 9px; }
+    .choice {
+      display: flex; align-items: center; gap: 10px; padding: 11px 12px;
+      border: 1px solid var(--line); border-radius: 10px; font-weight: 400;
+      margin: 0; cursor: pointer;
+    }
+    .choice input { accent-color: #96712e; width: 17px; height: 17px; }
+    #outraMusica { display: none; margin-top: 10px; }
+    .pix {
+      background: #f8f5ee; border: 1px solid #eadfc9; border-radius: 12px;
+      padding: 16px; margin: 22px 0;
+    }
+    .pix-title { color: #8a6b31; font-size: 11px; font-weight: 700; letter-spacing: 1.3px; }
+    .pix-key { font-size: 22px; font-weight: 800; letter-spacing: .4px; margin: 8px 0 5px; }
+    .pix-owner { font-size: 13px; color: #555f6d; }
+    .copy {
+      margin-top: 12px; border: 1px solid #cbb78f; background: white; color: #5d4824;
+      border-radius: 8px; padding: 9px 12px; font-weight: 700; cursor: pointer;
+    }
+    .submit {
+      width: 100%; border: 0; border-radius: 11px; padding: 15px 18px;
+      color: white; background: var(--green); font-size: 16px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 5px 13px rgba(22,134,83,.18);
+    }
+    .submit:hover { filter: brightness(.96); }
+    .privacy { color: var(--muted); font-size: 12px; line-height: 1.55; text-align: center; margin: 14px 5px 0; }
+    footer { color: #8791a0; text-align: center; font-size: 11px; padding: 17px 8px 0; letter-spacing: 1px; }
+    @media (max-width: 420px) { main { padding: 22px 16px; } header { padding: 25px 16px 21px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">MD PUBLICIDADE</div>
+      <h1>Informações de Falecimento</h1>
+      <p>Preencha os dados para enviar as informações do anúncio.</p>
+    </header>
+
+    <main>
+      <form id="deathForm">
+        <div class="section-title">Informações</div>
+
+        <div class="field">
+          <label for="nome">Nome do falecido(a) *</label>
+          <input id="nome" name="nome" type="text" required placeholder="Nome completo">
+        </div>
+
+        <div class="field">
+          <label for="apelido">Apelido</label>
+          <input id="apelido" name="apelido" type="text" placeholder="Apelido, se houver">
+        </div>
+
+        <div class="field">
+          <label for="parentes">Parentes</label>
+          <textarea id="parentes" name="parentes" placeholder="Informe os familiares que devem ser mencionados"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="local">Local do velório *</label>
+          <textarea id="local" name="local" required placeholder="Informe o local e endereço, se possível"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="horario">Horário do sepultamento *</label>
+          <input id="horario" name="horario" type="text" required placeholder="Ex.: 16h">
+        </div>
+
+        <fieldset>
+          <legend>Fundo musical *</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="musica" value="Nossa Senhora" required> Nossa Senhora</label>
+            <label class="choice"><input type="radio" name="musica" value="Louvor"> Louvor</label>
+            <label class="choice"><input type="radio" name="musica" value="Outra"> Outra música</label>
+          </div>
+          <input id="outraMusica" type="text" placeholder="Qual música?">
+        </fieldset>
+
+        <div class="pix">
+          <div class="pix-title">CHAVE PIX</div>
+          <div class="pix-key" id="pixKey">75988839614</div>
+          <div class="pix-owner">Titular: Marcos Deives dos Anjos Dias</div>
+          <button class="copy" type="button" id="copyPix">Copiar chave PIX</button>
+        </div>
+
+        <button class="submit" type="submit">Enviar informações pelo WhatsApp</button>
+        <p class="privacy">Ao clicar, o WhatsApp será aberto com a mensagem preenchida. Para concluir o envio, toque em <strong>Enviar</strong> na conversa. Envie somente informações autorizadas pela família.</p>
+      </form>
+    </main>
+    <footer>MD PUBLICIDADE · ANÚNCIOS</footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('deathForm');
+    const otherInput = document.getElementById('outraMusica');
+    const musicRadios = document.querySelectorAll('input[name="musica"]');
+
+    musicRadios.forEach(radio => radio.addEventListener('change', () => {
+      const isOther = document.querySelector('input[name="musica"]:checked')?.value === 'Outra';
+      otherInput.style.display = isOther ? 'block' : 'none';
+      otherInput.required = isOther;
+      if (!isOther) otherInput.value = '';
+    }));
+
+    document.getElementById('copyPix').addEventListener('click', async () => {
+      const key = '75988839614';
+      try {
+        await navigator.clipboard.writeText(key);
+        document.getElementById('copyPix').textContent = 'Chave copiada!';
+      } catch {
+        window.prompt('Copie a chave PIX:', key);
+      }
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const music = data.get('musica') === 'Outra'
+        ? `Outra: ${otherInput.value.trim()}`
+        : data.get('musica');
+
+      const lines = [
+        '*MD PUBLICIDADE | INFORMAÇÕES DE FALECIMENTO*',
+        '',
+        `*Nome:* ${data.get('nome').trim()}`,
+        `*Apelido:* ${data.get('apelido').trim() || 'Não informado'}`,
+        `*Parentes:* ${data.get('parentes').trim() || 'Não informado'}`,
+        `*Local do velório:* ${data.get('local').trim()}`,
+        `*Horário do sepultamento:* ${data.get('horario').trim()}`,
+        `*Fundo musical:* ${music}`,
+        '',
+        '*Chave PIX:* 75988839614',
+        '*Titular:* Marcos Deives dos Anjos Dias'
+      ];
+
+      const phone = '5575988839614';
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
